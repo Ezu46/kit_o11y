@@ -59,10 +59,11 @@ services:
     container_name: o11y_alertmanager
     volumes:
       - ./infra/alertmanager/config.yml:/etc/alertmanager/alertmanager.yml:ro
+    secrets:
+      - telegram_bot_token
     command:
       - "--config.file=/etc/alertmanager/alertmanager.yml"
     environment:
-      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
     ports:
       - "9093:9093"
@@ -93,3 +94,7 @@ services:
 
 volumes:
   pg_data:
+
+secrets:
+  telegram_bot_token:
+    environment: TELEGRAM_BOT_TOKEN

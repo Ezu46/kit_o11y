@@ -4,7 +4,7 @@ global:
 receivers:
   - name: telegram
     telegram_configs:
-      - bot_token: "REDACTED_TELEGRAM_BOT_TOKEN"
+      - bot_token_file: /run/secrets/telegram_bot_token
         chat_id:   -1002394259234
         parse_mode: HTML
 
